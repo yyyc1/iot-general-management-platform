@@ -42,6 +42,7 @@
         <module>blade-service</module>
         <module>blade-service-api</module>
         <module>blade-common</module>
+        <module>iot-authserver</module>
     </modules>
 
     <dependencyManagement>

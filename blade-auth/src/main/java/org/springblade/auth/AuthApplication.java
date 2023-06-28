@@ -32,9 +32,7 @@ import java.util.concurrent.TimeUnit;
 public class AuthApplication {
 
 	public static void main(String[] args) throws InterruptedException {
-		//System.out.println("__________________test start___________");
 		ConfigurableApplicationContext applicationContext = BladeApplication.run(AppConstant.APPLICATION_AUTH_NAME, AuthApplication.class, args);
-		//System.out.println("__________________test end___________");
 	}
 
 }
