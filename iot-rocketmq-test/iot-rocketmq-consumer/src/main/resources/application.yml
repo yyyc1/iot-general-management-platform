@@ -1,0 +1,9 @@
+rocketmq:
+  producer:
+    group: iot-rocketmq
+    access-key: iot-admin-lt
+    secret-key: MKt4Jg329MR0O0n9xWg9FdyIzKkzaEuj
+  name-server: 106.12.166.210:9876
+
+server:
+  port: 8082

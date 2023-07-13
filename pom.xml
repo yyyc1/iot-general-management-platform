@@ -43,6 +43,7 @@
         <module>blade-service-api</module>
         <module>blade-common</module>
         <module>iot-authserver</module>
+        <module>iot-rocketmq-test</module>
     </modules>
 
     <dependencyManagement>
