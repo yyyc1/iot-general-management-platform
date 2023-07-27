@@ -1,0 +1,33 @@
+#服务器端口
+server:
+  port: 8109
+  servlet:
+    context-path: /ecommerce-stream-client
+#数据源配置
+spring:
+  datasource:
+    url: ${blade.datasource.test.url}
+    username: ${blade.datasource.test.username}
+    password: ${blade.datasource.test.password}
+  cloud:
+    stream:
+      rocketmq:
+        binder:
+          # 服务地址全称
+          name-server: 106.12.166.210:9876
+          # 角色名称
+          secret-key: MKt4Jg329MR0O0n9xWg9FdyIzKkzaEuj
+          # 角色密钥
+          access-key: iot-admin-lt
+          # producer group
+          group: producerGroup
+        bindings:
+          bindings:
+            # 默认发送方
+            output: # 这里用 Stream 给我们提供的默认 output 信道
+              destination: iot-test    # 消息发往的目的地, Kafka 中就是 Topic
+              content-type: text/plain    # 消息发送的格式, 接收端不用指定格式, 但是发送端要
+
+            # 默认接收方
+            input: # 这里用 Stream 给我们提供的默认 input 信道
+              destination: iot-test
