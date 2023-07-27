@@ -14,6 +14,7 @@
     <modules>
         <module>iot-rocketmq-producer</module>
         <module>iot-rocketmq-consumer</module>
+        <module>../blade-common</module>
     </modules>
 
     <properties>
