@@ -69,7 +69,6 @@ public class AuthController {
 			.set("grantType", grantType)
 			.set("refreshToken", refreshToken)
 			.set("userType", userType);
-
 		ITokenGranter granter = TokenGranterBuilder.getGranter(grantType);
 		UserInfo userInfo = granter.grant(tokenParameter);
 

@@ -5,6 +5,7 @@ import cn.dev33.satoken.oauth2.config.SaOAuth2Config;
 import cn.dev33.satoken.oauth2.logic.SaOAuth2Handle;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import org.springblade.system.user.feign.IUserClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -36,8 +37,17 @@ public class SaOAuth2ServerController {
 				return msg;
 			}).
 			// 配置：登录处理函数
-				//todo：调用userclient获取账户密码
+				//todo：调用userclient对照账户密码
 				setDoLoginHandle((name, pwd) -> {
+					/*
+					// 组装数据
+					UserOauth userOauth = Objects.requireNonNull(BeanUtil.copy(authUser, UserOauth.class));
+					userOauth.setSource(authUser.getSource());
+					userOauth.setTenantId(tenantId);
+					userOauth.setUuid(authUser.getUuid());
+					// 远程调用，获取认证信息
+					R<UserInfo> result = userClient.userAuthInfo(userOauth);
+					 */
 				if("sa".equals(name) && "123456".equals(pwd)) {
 					StpUtil.login(10001);
 					return SaResult.ok();

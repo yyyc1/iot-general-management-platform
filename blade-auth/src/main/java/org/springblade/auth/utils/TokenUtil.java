@@ -63,7 +63,7 @@ public class TokenUtil {
 		param.put(TokenConstant.ROLE_ID, user.getRoleId());
 		param.put(TokenConstant.DEPT_ID, user.getDeptId());
 		param.put(TokenConstant.ACCOUNT, user.getAccount());
-		param.put(TokenConstant.USER_NAME, user.getAccount());
+		param.put(TokenConstant.USER_NAME, user.getName());
 		param.put(TokenConstant.ROLE_NAME, Func.join(userInfo.getRoles()));
 
 		TokenInfo accessToken = SecureUtil.createJWT(param, "audience", "issuser", TokenConstant.ACCESS_TOKEN);

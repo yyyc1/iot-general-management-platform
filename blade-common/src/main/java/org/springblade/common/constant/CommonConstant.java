@@ -1,11 +1,15 @@
 package org.springblade.common.constant;
 
+import org.springblade.core.launch.constant.AppConstant;
+
 /**
  * 通用常量
  *
  * @author Chill
  */
 public interface CommonConstant {
+
+
 
 	/**
 	 * sword 系统名
