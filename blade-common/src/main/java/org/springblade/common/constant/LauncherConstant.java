@@ -17,7 +17,7 @@ public interface LauncherConstant {
 	/**
 	 * nacos dev 地址
 	 */
-	String NACOS_DEV_ADDR = "192.168.246.131:8848";
+	String NACOS_DEV_ADDR = "10.131.131.132:8899";
 
 	/**
 	 * nacos prod 地址
