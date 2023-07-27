@@ -8,7 +8,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 
 public class FtpUtil {
-	private static String LOCAL_BASE_PATH="E://";
+	private static String LOCAL_BASE_PATH="D:\\Program Files\\FTP\\testdownload\\";
 	private static String FTP_BASE_PATH="./";
 	private static String ADDRESS="10.131.131.103";
 	private static int PORT=21;
@@ -22,6 +22,7 @@ public class FtpUtil {
 		try {
 			client.connect(address,port);
 			client.login(username,password);
+			client.setFileType(FTPClient.BINARY_FILE_TYPE);
 		} catch (IOException e) {
 			e.printStackTrace();
 			System.err.println("FTP连接失败");
@@ -55,7 +56,9 @@ public class FtpUtil {
 		}
 		try {
 			client.changeWorkingDirectory(ftpFilePath);
-			client.storeFile(new String(ftpFileName.getBytes(StandardCharsets.UTF_8),"iso-8859-1"),stream);
+			//client.storeFile(ftpFileName,stream);
+			client.storeFile(new String(ftpFileName.getBytes("UTF-8"),"iso-8859-1"),stream);
+			stream.close();
 		} catch (IOException e) {
 			System.err.println("上传失败");
 			e.printStackTrace();
@@ -69,14 +72,15 @@ public class FtpUtil {
 		File file =new File(localFilePath+localFileName);
 		OutputStream stream = new FileOutputStream(file);
 		boolean result = client.retrieveFile(new String(ftpFileName.getBytes(StandardCharsets.UTF_8),"iso-8859-1"),stream);
-		System.out.println(result);
+		//boolean result = client.retrieveFile(ftpFileName,stream);
+ 		System.out.println(result);
 		closeFtpClient(client);
 		return result;
 	}
 
 	public static void main(String[] args) throws IOException {
-		//System.out.println(upload(LOCAL_BASE_PATH,"无标题.txt",FTP_BASE_PATH,"中文测试.txt",getFtpClient()));
-		System.out.println(downLoad("./","中文测试.txt","E:\\","中文文件名.txt",getFtpClient()));
+		//System.out.println(upload(LOCAL_BASE_PATH,"中文.png",FTP_BASE_PATH,"上传测试.png",getFtpClient()));
+		System.out.println(downLoad(FTP_BASE_PATH,"无标题.png",LOCAL_BASE_PATH,"12344.png",getFtpClient()));
 	}
 
 
