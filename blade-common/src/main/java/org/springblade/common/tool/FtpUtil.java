@@ -46,7 +46,7 @@ public class FtpUtil {
 		return true;
 	}
 
-	private static boolean upload(String localFilePath,String localFileName,String ftpFilePath, String ftpFileName, FTPClient client){
+	public static boolean upload(String localFilePath,String localFileName,String ftpFilePath, String ftpFileName, FTPClient client){
 		File file = new File(localFilePath+localFileName);
 		InputStream stream= null;
 		try {
@@ -67,7 +67,7 @@ public class FtpUtil {
 		closeFtpClient(client);
 		return true;
 	}
-	private static boolean downLoad(String ftpFilePath, String ftpFileName,String localFilePath,String localFileName, FTPClient client) throws IOException {
+	public static boolean downLoad(String ftpFilePath, String ftpFileName,String localFilePath,String localFileName, FTPClient client) throws IOException {
 		client.changeWorkingDirectory(ftpFilePath);
 		File file =new File(localFilePath+localFileName);
 		OutputStream stream = new FileOutputStream(file);
@@ -76,11 +76,6 @@ public class FtpUtil {
  		System.out.println(result);
 		closeFtpClient(client);
 		return result;
-	}
-
-	public static void main(String[] args) throws IOException {
-		//System.out.println(upload(LOCAL_BASE_PATH,"中文.png",FTP_BASE_PATH,"上传测试.png",getFtpClient()));
-		System.out.println(downLoad(FTP_BASE_PATH,"无标题.png",LOCAL_BASE_PATH,"12344.png",getFtpClient()));
 	}
 
 
