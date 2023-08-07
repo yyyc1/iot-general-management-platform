@@ -10,10 +10,10 @@ import java.nio.charset.StandardCharsets;
 public class FtpUtil {
 	private static String LOCAL_BASE_PATH="D:\\Program Files\\FTP\\testdownload\\";
 	private static String FTP_BASE_PATH="./";
-	private static String ADDRESS="10.131.131.103";
-	private static int PORT=21;
-	private static String USERNAME="test";
-	private static String PASSWORD="test";
+	private static String ADDRESS="106.12.166.210";
+	private static int PORT=49511;
+	private static String USERNAME="ftpadmi";
+	private static String PASSWORD="1575091475891580930";
 
 	private static FTPClient getFtpClient(String address,int port,String username,String password){
 
@@ -23,6 +23,7 @@ public class FtpUtil {
 			client.connect(address,port);
 			client.login(username,password);
 			client.setFileType(FTPClient.BINARY_FILE_TYPE);
+			client.setFileTransferMode(FTPClient.PASSIVE_LOCAL_DATA_CONNECTION_MODE);
 		} catch (IOException e) {
 			e.printStackTrace();
 			System.err.println("FTP连接失败");
@@ -77,6 +78,11 @@ public class FtpUtil {
 		closeFtpClient(client);
 		return result;
 	}
+
+//	public static void main(String[] args) throws IOException {
+//		System.out.println(upload(LOCAL_BASE_PATH,"123.png",FTP_BASE_PATH,"123.png",getFtpClient()));
+//
+//	}
 
 
 }

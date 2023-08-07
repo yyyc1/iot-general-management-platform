@@ -4,6 +4,7 @@ import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
 import org.apache.rocketmq.spring.core.RocketMQListener;
+import org.springblade.common.tool.FtpUtil;
 import org.springblade.entity.ScanMessage;
 import org.springblade.mapper.ScanMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +30,8 @@ public class DefaultReceiveService implements RocketMQListener<String> {
 		ScanMessage scanMessage = JSON.parseObject(message, ScanMessage.class);
 
 		log.info("接收到消息[{}]",JSON.toJSONString(scanMessage));
-
+		//todo:operation switch
 		scanMapper.insert(scanMessage);
+
 	}
 }
