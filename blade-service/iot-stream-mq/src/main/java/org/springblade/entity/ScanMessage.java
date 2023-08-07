@@ -20,7 +20,7 @@ import java.util.Date;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@TableName("blade_equipment")
+@TableName("blade_device_message")
 public class ScanMessage extends Message{
 
 	/**
@@ -36,7 +36,6 @@ public class ScanMessage extends Message{
 		ScanMessage message = new ScanMessage();
 		message.setInformation("读码信息");
 		message.setUrl("www.picture.com");
-		message.setEquipmentName("扫码器");
 		message.setEquipmentID(123456L);
 		message.setTime(new Date());
 		return message;

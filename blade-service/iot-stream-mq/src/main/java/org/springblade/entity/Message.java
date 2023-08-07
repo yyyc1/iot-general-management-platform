@@ -18,7 +18,7 @@ import static com.baomidou.mybatisplus.annotation.IdType.AUTO;
  **/
 @Setter
 @Getter
-@TableName("blade_equipment")
+@TableName("blade_device_message")
 public abstract class Message {
 
 	/**
@@ -30,15 +30,10 @@ public abstract class Message {
 	/**
 	 * 设备ID
 	 */
-	@TableField(value = "equipment_id")
+	@TableField(value = "device_id")
 	private Long equipmentID;
 
 
-	/**
-	 * 设备名称
-	 */
-	@TableField(value = "equipment_name")
-	private String equipmentName;
 
 	/**
 	 * 设备图像URL
