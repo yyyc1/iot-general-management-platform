@@ -1,9 +1,11 @@
 package org.springblade.iotdevice.controller;
 
+import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
+import net.bytebuddy.implementation.bind.annotation.Default;
 import org.apache.commons.lang3.NotImplementedException;
 import org.springblade.core.mp.support.Condition;
 import org.springblade.core.tool.api.R;
@@ -12,9 +14,11 @@ import org.springblade.iotdevice.service.IScanMessageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.annotation.Nullable;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
+import java.util.List;
 
 @RestController
 @RequestMapping("/device")
@@ -43,9 +47,19 @@ public class DeviceController {
 	}
 	@GetMapping("/getScanMessage")
 	@ApiOperationSupport(order=2)
-	@ApiOperation(value="获取设备扫描信息",notes="需要传入device_message_id")
+	@ApiOperation(value="获取设备扫描信息",notes="deviceMessageId")
 	public R getScanMessage(@NotNull @RequestParam Long deviceMessageId){
 		return R.data(scanMessageService.getById(deviceMessageId));
+	}
+	@GetMapping("/getScanMessageByDeviceID")
+	@ApiOperationSupport(order=3)
+	@ApiOperation(value="获取设备扫描信息",notes="需要传入deviceID, startIndex,count")
+	public R<List<ScanMessage>> getScanMessageByDeviceID(@NotNull @RequestParam Long deviceID,
+														 @RequestParam(required = false, defaultValue = "0") Long startIndex,
+														 @RequestParam(required = false, defaultValue = "10") Integer count){
+		ScanMessage message=new ScanMessage();
+		message.setDeviceId(deviceID);
+		return R.data(scanMessageService.list(Condition.getQueryWrapper(message).last("limit "+startIndex+","+count)));
 	}
 
 }
