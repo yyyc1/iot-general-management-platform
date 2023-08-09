@@ -3,7 +3,8 @@ package org.springblade.stream.producer;
 import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
-import org.springblade.entity.ScanMessage;
+//import org.springblade.entity.ScanMessage;
+import org.springblade.iotdevice.entity.ScanMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

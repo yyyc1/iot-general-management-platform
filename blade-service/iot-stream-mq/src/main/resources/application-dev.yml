@@ -1,8 +1,6 @@
 #服务器端口
 server:
   port: 8109
-  servlet:
-    context-path: /ecommerce-stream-client
 
 
 #数据源配置

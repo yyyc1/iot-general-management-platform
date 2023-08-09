@@ -4,10 +4,11 @@ import com.alibaba.fastjson.JSON;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.spring.annotation.RocketMQMessageListener;
 import org.apache.rocketmq.spring.core.RocketMQListener;
-import org.springblade.common.tool.FtpUtil;
-import org.springblade.entity.ScanMessage;
-import org.springblade.mapper.ScanMapper;
+
+import org.springblade.iotdevice.entity.ScanMessage;
+import org.springblade.iotdevice.feign.IDeviceClient;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 
@@ -21,17 +22,21 @@ import org.springframework.stereotype.Component;
 @Component
 @RocketMQMessageListener(consumerGroup = "iot-rocketmq",topic = "iot-test")
 public class DefaultReceiveService implements RocketMQListener<String> {
-
+//
+//	@Autowired
+//	private ScanMapper scanMapper;
+	@Qualifier("org.springblade.iotdevice.feign.IDeviceClient")
 	@Autowired
-	private ScanMapper scanMapper;
-
+	IDeviceClient deviceClient;
 	@Override
 	public void onMessage(String message) {
 		ScanMessage scanMessage = JSON.parseObject(message, ScanMessage.class);
-
-		log.info("接收到消息[{}]",JSON.toJSONString(scanMessage));
-		//todo:operation switch
-		scanMapper.insert(scanMessage);
+		deviceClient.insertScanMessage(scanMessage);
+//
+//		log.info("接收到消息[{}]",JSON.toJSONString(scanMessage));
+//		//todo:operation switch
+//
+//		scanMapper.insert(scanMessage);
 
 	}
 }

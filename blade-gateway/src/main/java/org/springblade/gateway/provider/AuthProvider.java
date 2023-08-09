@@ -47,6 +47,13 @@ public class AuthProvider {
 		DEFAULT_SKIP_URL.add("/error/**");
 		DEFAULT_SKIP_URL.add("/assets/**");
 		DEFAULT_SKIP_URL.add("/oauth2/**");
+		//todo：开发测试使用 begin
+		//访问路径为：nacos服务名字/controller名字/接口名，此处只需要配置到controller即可
+		//eg:http://localhost/iot-device/device/test
+		//eg:
+		DEFAULT_SKIP_URL.add("/device/**");
+		DEFAULT_SKIP_URL.add("/message/**");
+		//todo: 开发测试使用 end
 	}
 
 	/**
