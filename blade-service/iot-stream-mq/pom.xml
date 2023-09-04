@@ -60,7 +60,12 @@
             <version>2.1.0</version>
         </dependency>
         <!-- SpringCloud Stream-->
-
+        <!-- https://mvnrepository.com/artifact/org.springframework.integration/spring-integration-ip -->
+        <dependency>
+            <groupId>org.springframework.integration</groupId>
+            <artifactId>spring-integration-ip</artifactId>
+            <version>5.5.9</version>
+        </dependency>
         <dependency>
             <groupId>org.springblade</groupId>
             <artifactId>blade-core-test</artifactId>
