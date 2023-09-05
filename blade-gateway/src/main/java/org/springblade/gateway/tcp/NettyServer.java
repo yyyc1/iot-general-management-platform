@@ -1,5 +1,6 @@
 package org.springblade.gateway.tcp;
 
+import com.fasterxml.jackson.core.io.JsonStringEncoder;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelInitializer;
@@ -12,6 +13,7 @@ import io.netty.handler.codec.LengthFieldBasedFrameDecoder;
 import io.netty.handler.codec.LineBasedFrameDecoder;
 import io.netty.handler.codec.bytes.ByteArrayDecoder;
 import io.netty.handler.codec.bytes.ByteArrayEncoder;
+import io.netty.handler.codec.json.JsonObjectDecoder;
 import io.netty.handler.codec.string.LineEncoder;
 import io.netty.handler.codec.string.StringDecoder;
 import io.netty.handler.codec.string.StringEncoder;
@@ -47,8 +49,8 @@ public class NettyServer {
 					protected void initChannel(SocketChannel ch) throws Exception {
 						//System.out.println("新增客户端连接，IP：" + ch.localAddress().getHostName() + "，Port:" + ch.localAddress().getPort());
 						//ch.pipeline().addLast(new LengthFieldBasedFrameDecoder(1024, 22, 2, 1, 0));
+						ch.pipeline().addLast(new JsonObjectDecoder());
 						ch.pipeline().addLast(new LineEncoder());// 编码（发送数据）
-						ch.pipeline().addLast(new LineBasedFrameDecoder(1024));// 解码（接受数据）
 						ch.pipeline().addLast(new NettyServerHandler()); // 客户端触发操作
 					}
 				});
