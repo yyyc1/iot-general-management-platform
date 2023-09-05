@@ -11,6 +11,10 @@ import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 import java.nio.charset.StandardCharsets;
+import java.sql.Time;
+import java.util.Date;
+
+import static com.fasterxml.jackson.databind.type.LogicalType.DateTime;
 
 @Slf4j
 @Component
@@ -63,10 +67,11 @@ public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 			byteBuf.readBytes(data);
 			String message = new String(data, StandardCharsets.UTF_8);
 			System.out.println("接收到消息：" + message+"\n");
+			Date date =new Date();
 			//todo：
 
 			// 处理完消息后，可以将结果发送回客户端
-			ctx.writeAndFlush(ctx.alloc().buffer().writeBytes("处理结果".getBytes()));
+			ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("测试返回"+date.toString()).getBytes()));
 		} finally {
 			byteBuf.release();
 		}
