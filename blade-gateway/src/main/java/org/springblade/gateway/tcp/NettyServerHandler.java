@@ -68,9 +68,9 @@ public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 			String message = new String(data, StandardCharsets.UTF_8);
 			System.out.println("接收到消息：" + message+"\n");
 			Date date =new Date();
-			//todo：
+			//todo：1.根据消息类型判别处理，请求对应服务。2.调用线程池处理画图
 
-			// 处理完消息后，可以将结果发送回客户端
+			//处理完消息后，可以将结果发送回客户端
 			ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("测试返回"+date.toString()).getBytes()));
 		} finally {
 			byteBuf.release();
