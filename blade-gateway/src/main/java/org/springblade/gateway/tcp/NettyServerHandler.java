@@ -1,11 +1,14 @@
 package org.springblade.gateway.tcp;
 
+import com.alibaba.fastjson.JSONObject;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.util.ReferenceCountUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.spring.core.RocketMQTemplate;
+import org.springblade.iotdevice.dto.MessageDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +16,7 @@ import javax.annotation.PostConstruct;
 import java.nio.charset.StandardCharsets;
 import java.sql.Time;
 import java.util.Date;
+import java.util.HashMap;
 
 import static com.fasterxml.jackson.databind.type.LogicalType.DateTime;
 
@@ -20,18 +24,17 @@ import static com.fasterxml.jackson.databind.type.LogicalType.DateTime;
 @Component
 public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 
-
+	private NettyChannelMap nettyChannelMap;
 	//region 使用依赖注入
-	private static NettyServerHandler nettyServerHandler;
 
-
-
+	@Autowired
+	private RocketMQTemplate rocketMQTemplate;
 	public NettyServerHandler() {
 	}
 
 	@PostConstruct
 	public void init() {
-		nettyServerHandler = this;
+		nettyChannelMap = new NettyChannelMap();
 	}
 	//region
 
@@ -52,7 +55,7 @@ public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 	public void channelInactive(ChannelHandlerContext ctx) throws Exception {
 		log.info("客户端断开连接：" + ctx.channel().localAddress().toString() + " 通道不活跃！");
 		// channel失效，从Map中移除
-		NettyChannelMap.removeValue((SocketChannel) ctx.channel());
+		nettyChannelMap.removeValue(ctx.channel());
 		// 关闭流
 		ctx.close();
 	}
@@ -66,13 +69,29 @@ public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 			byte[] data = new byte[byteBuf.readableBytes()];
 			byteBuf.readBytes(data);
 			String message = new String(data, StandardCharsets.UTF_8);
+			MessageDto messageDto= JSONObject.parseObject(message, MessageDto.class);
 			System.out.println("接收到消息：" + message+"\n");
+
+			if(messageDto.getDeviceId()==null){
+				ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("{\"error\":\"no device_id\"}\n").getBytes()));
+				return;
+			}
+			if(nettyChannelMap.get(messageDto.getDeviceId().toString())==null){
+				nettyChannelMap.add(messageDto.getDeviceId().toString(),ctx.channel());
+			}
+
 			Date date =new Date();
+			rocketMQTemplate.convertAndSend("iot-test",message);
+			log.info("在 DefaultSendService 中发送消息 [{}]",msg);
 			//todo：1.根据消息类型判别处理，请求对应服务。2.调用线程池处理画图
 
 			//处理完消息后，可以将结果发送回客户端
 			ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("测试返回"+date.toString()).getBytes()));
-		} finally {
+		}
+		catch (Exception e){
+			e.printStackTrace();
+		}
+		finally {
 			byteBuf.release();
 		}
 	}

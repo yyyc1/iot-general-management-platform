@@ -2,10 +2,7 @@ package org.springblade.gateway.tcp;
 
 import com.fasterxml.jackson.core.io.JsonStringEncoder;
 import io.netty.bootstrap.ServerBootstrap;
-import io.netty.channel.ChannelFuture;
-import io.netty.channel.ChannelInitializer;
-import io.netty.channel.ChannelOption;
-import io.netty.channel.EventLoopGroup;
+import io.netty.channel.*;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
@@ -17,11 +14,18 @@ import io.netty.handler.codec.json.JsonObjectDecoder;
 import io.netty.handler.codec.string.LineEncoder;
 import io.netty.handler.codec.string.StringDecoder;
 import io.netty.handler.codec.string.StringEncoder;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Component;
 
+@Component
 public class NettyServer {
+	@Value("${rocketmq.port}")
 	private int port;
-	public NettyServer(int port) {
-		this.port = port;
+	@Autowired
+	private NettyServerHandler nettyServerHandler;
+	public NettyServer() {
 	}
 	public void start() {
 		// 负责连接请求
@@ -51,7 +55,7 @@ public class NettyServer {
 						//ch.pipeline().addLast(new LengthFieldBasedFrameDecoder(1024, 22, 2, 1, 0));
 						ch.pipeline().addLast(new JsonObjectDecoder());
 						ch.pipeline().addLast(new LineEncoder());// 编码（发送数据）
-						ch.pipeline().addLast(new NettyServerHandler()); // 客户端触发操作
+						ch.pipeline().addLast(nettyServerHandler); // 客户端触发操作
 					}
 				});
 

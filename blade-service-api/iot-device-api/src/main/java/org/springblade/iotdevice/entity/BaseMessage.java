@@ -2,12 +2,9 @@ package org.springblade.iotdevice.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.*;
-import org.springblade.core.mp.base.TenantEntity;
 import org.springblade.iotdevice.constant.DeviceMessageTypeEnum;
 import org.springblade.iotdevice.constant.DeviceMessageTypeHandler;
-import org.springblade.iotdevice.constant.DeviceTypeEnum;
 
-import javax.servlet.annotation.HandlesTypes;
 import java.util.Date;
 
 import static com.baomidou.mybatisplus.annotation.IdType.AUTO;
@@ -21,7 +18,7 @@ import static com.baomidou.mybatisplus.annotation.IdType.AUTO;
 @Setter
 @Getter
 @TableName("blade_device_message")
-public abstract class Message {
+public abstract class BaseMessage {
 
 	/**
 	 * 信息主键id

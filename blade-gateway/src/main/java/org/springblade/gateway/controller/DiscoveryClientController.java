@@ -17,6 +17,8 @@ package org.springblade.gateway.controller;
 
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.rocketmq.spring.core.RocketMQTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,7 +41,8 @@ import java.util.Map;
 public class DiscoveryClientController {
 
 	private final DiscoveryClient discoveryClient;
-
+	@Autowired
+	RocketMQTemplate rocketMQTemplate;
 	/**
 	 * 获取服务实例
 	 */
@@ -51,6 +54,12 @@ public class DiscoveryClientController {
 			List<ServiceInstance> list = discoveryClient.getInstances(s);
 			instances.put(s, list);
 		});
+		return instances;
+	}
+	@GetMapping("/test")
+	public Map<String, List<ServiceInstance>> test() {
+		Map<String, List<ServiceInstance>> instances = new HashMap<>(16);
+		rocketMQTemplate.convertAndSend("test","test");
 		return instances;
 	}
 

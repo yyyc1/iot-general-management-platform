@@ -32,16 +32,11 @@
             </exclusions>
         </dependency>
         <!-- https://mvnrepository.com/artifact/org.springframework.integration/spring-integration-ip -->
-        <dependency>
-            <groupId>org.springframework.integration</groupId>
-            <artifactId>spring-integration-ip</artifactId>
-            <version>5.5.9</version>
-        </dependency>
-<!--        <dependency>-->
-<!--            <groupId>io.netty</groupId>-->
-<!--            <artifactId>netty-all</artifactId>-->
-<!--            <version>4.0.23.Final</version>-->
-<!--        </dependency>-->
+        <!--        <dependency>-->
+        <!--            <groupId>io.netty</groupId>-->
+        <!--            <artifactId>netty-all</artifactId>-->
+        <!--            <version>4.0.23.Final</version>-->
+        <!--        </dependency>-->
 
         <dependency>
             <groupId>org.springblade</groupId>
@@ -92,6 +87,55 @@
             <artifactId>jjwt-jackson</artifactId>
             <version>0.11.2</version>
         </dependency>
+        <dependency>
+            <groupId>org.apache.rocketmq</groupId>
+            <artifactId>rocketmq-spring-boot</artifactId>
+            <version>2.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springblade</groupId>
+            <artifactId>iot-device-api</artifactId>
+            <version>3.6.0</version>
+            <!--这堆东西请谨慎-->
+            <exclusions>
+<!--                <exclusion>-->
+<!--                    <groupId>org.springblade</groupId>-->
+<!--                    <artifactId>blade-common</artifactId>-->
+<!--                </exclusion>-->
+                <exclusion>
+                    <groupId>org.springblade</groupId>
+                    <artifactId>blade-core-mybatis</artifactId>
+                </exclusion>
+<!--                <exclusion>-->
+<!--                    <groupId>org.springframework.cloud</groupId>-->
+<!--                    <artifactId>spring-cloud-starter-openfeign</artifactId>-->
+<!--                </exclusion>-->
+<!--                <exclusion>-->
+<!--                    <groupId>net.dreamlu</groupId>-->
+<!--                    <artifactId>mica-auto</artifactId>-->
+<!--                </exclusion>-->
+<!--                <exclusion>-->
+<!--                    <groupId>org.springframework</groupId>-->
+<!--                    <artifactId>spring-framework-bom</artifactId>-->
+<!--                </exclusion>-->
+<!--                <exclusion>-->
+<!--                    <groupId>org.springframework.boot</groupId>-->
+<!--                    <artifactId>spring-boot-dependencies</artifactId>-->
+<!--                </exclusion>-->
+<!--                <exclusion>-->
+<!--                    <groupId>org.springframework.cloud</groupId>-->
+<!--                    <artifactId>spring-cloud-dependencies</artifactId>-->
+<!--                </exclusion>-->
+<!--                <exclusion>-->
+<!--                    <groupId>com.alibaba.cloud</groupId>-->
+<!--                    <artifactId>spring-cloud-alibaba-dependencies</artifactId>-->
+<!--                </exclusion>-->
+<!--                <exclusion>-->
+<!--                    <groupId>com.github.xiaoymin</groupId>-->
+<!--                    <artifactId>knife4j-dependencies</artifactId>-->
+<!--                </exclusion>-->
+            </exclusions>
+        </dependency>
     </dependencies>
 
     <build>
@@ -130,7 +174,7 @@
                                 <!--suppress UnresolvedMavenProperty -->
                                 <copy overwrite="true"
                                       tofile="${session.executionRootDirectory}/target/${artifactId}.jar"
-                                      file="${project.build.directory}/${artifactId}.jar" />
+                                      file="${project.build.directory}/${artifactId}.jar"/>
                             </tasks>
                         </configuration>
                     </execution>

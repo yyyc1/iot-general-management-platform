@@ -6,7 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springblade.iotdevice.constant.DeviceMessageTypeEnum;
-import org.springblade.iotdevice.constant.DeviceTypeEnum;
 
 import java.util.Date;
 
@@ -23,7 +22,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @TableName("blade_device_message")
-public class ScanMessage extends Message{
+public class ScanMessage extends BaseMessage {
 
 	/**
 	 * 信息
