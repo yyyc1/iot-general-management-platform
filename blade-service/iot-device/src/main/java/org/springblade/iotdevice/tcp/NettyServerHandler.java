@@ -1,7 +1,9 @@
-package org.springblade.service.iotnetty.tcp;
+package org.springblade.iotdevice.tcp;
 
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import io.netty.buffer.ByteBuf;
+import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import lombok.extern.slf4j.Slf4j;
@@ -63,20 +65,19 @@ public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 			byte[] data = new byte[byteBuf.readableBytes()];
 			byteBuf.readBytes(data);
 			String message = new String(data, StandardCharsets.UTF_8);
-			MessageDto messageDto= JSONObject.parseObject(message, MessageDto.class);
+			MessageDto messageDto= JSON.parseObject(message, MessageDto.class);
 			System.out.println("接收到消息：" + message+"\n");
 
-//			if(messageDto.getDeviceId()==null){
-//				ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("{\"error\":\"no device_id\"}\n").getBytes()));
-//				return;
-//			}
-//			if(nettyChannelMap.get(messageDto.getDeviceId().toString())==null){
-//				nettyChannelMap.add(messageDto.getDeviceId().toString(),ctx.channel());
-//			}
+			if(messageDto.getDeviceId()==null){
+				ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("{\"error\":\"no device_id\"}\n").getBytes()));
+				return;
+			}
+			if(nettyChannelMap.get(messageDto.getDeviceId().toString())==null){
+				nettyChannelMap.add(messageDto.getDeviceId().toString(),ctx.channel());
+			}
 
 			Date date =new Date();
 			rocketMQTemplate.convertAndSend("iot-test",message);
-			log.info("在 DefaultSendService 中发送消息 [{}]",msg);
 			//todo：1.根据消息类型判别处理，请求对应服务。2.调用线程池处理画图
 
 			//处理完消息后，可以将结果发送回客户端
@@ -106,8 +107,14 @@ public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 	 */
 	@Override
 	public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-		ctx.close();
 		log.error("服务端:发生异常，异常信息：" + cause.getMessage());
+	}
+	public void send(MessageDto message){
+		Channel channel = nettyChannelMap.get(message.getDeviceId().toString());
+		if(channel==null){
+			return;
+		}
+		channel.writeAndFlush(JSON.toJSONString(message).toLowerCase());
 	}
 
 }

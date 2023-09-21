@@ -1,4 +1,4 @@
-package org.springblade.service.iotnetty.tcp;
+package org.springblade.iotdevice.tcp;
 
 import io.netty.channel.Channel;
 import lombok.extern.slf4j.Slf4j;

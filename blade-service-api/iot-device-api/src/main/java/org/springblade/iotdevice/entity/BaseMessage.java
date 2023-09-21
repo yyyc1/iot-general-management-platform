@@ -1,6 +1,8 @@
 package org.springblade.iotdevice.entity;
 
+import com.alibaba.fastjson.annotation.JSONField;
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
 import org.springblade.iotdevice.constant.DeviceMessageTypeEnum;
 import org.springblade.iotdevice.constant.DeviceMessageTypeHandler;
@@ -29,9 +31,11 @@ public abstract class BaseMessage {
 	/**
 	 * 设备ID
 	 */
+	@JSONField(name = "device_id")
 	@TableField(value = "device_id")
 	private Long deviceId;
 	@TableField(value="message_type",typeHandler = DeviceMessageTypeHandler.class)
+	@JSONField(name = "message_type")
 	private DeviceMessageTypeEnum messageType;
 
 
