@@ -94,6 +94,11 @@
         </dependency>
         <dependency>
             <groupId>org.springblade</groupId>
+            <artifactId>blade-core-tool</artifactId>
+            <version>${blade.tool.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springblade</groupId>
             <artifactId>iot-device-api</artifactId>
             <version>3.6.0</version>
             <!--这堆东西请谨慎-->
@@ -106,10 +111,10 @@
                     <groupId>org.springblade</groupId>
                     <artifactId>blade-core-mybatis</artifactId>
                 </exclusion>
-<!--                <exclusion>-->
-<!--                    <groupId>org.springframework.cloud</groupId>-->
-<!--                    <artifactId>spring-cloud-starter-openfeign</artifactId>-->
-<!--                </exclusion>-->
+                <exclusion>
+                    <groupId>org.springframework.cloud</groupId>
+                    <artifactId>spring-cloud-starter-openfeign</artifactId>
+                </exclusion>
 <!--                <exclusion>-->
 <!--                    <groupId>net.dreamlu</groupId>-->
 <!--                    <artifactId>mica-auto</artifactId>-->

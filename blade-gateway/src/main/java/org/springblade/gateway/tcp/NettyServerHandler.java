@@ -69,16 +69,16 @@ public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 			byte[] data = new byte[byteBuf.readableBytes()];
 			byteBuf.readBytes(data);
 			String message = new String(data, StandardCharsets.UTF_8);
-			MessageDto messageDto= JSONObject.parseObject(message, MessageDto.class);
+//			MessageDto messageDto= JSONObject.parseObject(message, MessageDto.class);
 			System.out.println("接收到消息：" + message+"\n");
 
-			if(messageDto.getDeviceId()==null){
-				ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("{\"error\":\"no device_id\"}\n").getBytes()));
-				return;
-			}
-			if(nettyChannelMap.get(messageDto.getDeviceId().toString())==null){
-				nettyChannelMap.add(messageDto.getDeviceId().toString(),ctx.channel());
-			}
+//			if(messageDto.getDeviceId()==null){
+//				ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("{\"error\":\"no device_id\"}\n").getBytes()));
+//				return;
+//			}
+//			if(nettyChannelMap.get(messageDto.getDeviceId().toString())==null){
+//				nettyChannelMap.add(messageDto.getDeviceId().toString(),ctx.channel());
+//			}
 
 			Date date =new Date();
 			rocketMQTemplate.convertAndSend("iot-test",message);

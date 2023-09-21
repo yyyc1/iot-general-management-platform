@@ -1,0 +1,17 @@
+#服务器端口
+server:
+  port: 8115
+#数据源配置
+spring:
+  datasource:
+    url: ${blade.datasource.dev.url}
+    username: ${blade.datasource.dev.username}
+    password: ${blade.datasource.dev.password}
+rocketmq:
+  producer:
+    group: ${rocketmq.producer.group}
+    access-key: ${rocketmq.producer.access-key}
+    secret-key: ${rocketmq.producer.secret-key}
+  name-server: ${rocketmq.name-server}
+netty:
+  port: 55556
