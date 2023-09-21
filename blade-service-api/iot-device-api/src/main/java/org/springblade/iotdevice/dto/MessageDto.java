@@ -9,7 +9,7 @@ import org.springblade.iotdevice.entity.ScanMessage;
 @Data
 public class MessageDto extends BaseMessage {
 	private DeviceTypeEnum deviceType;
-	private DeviceMessageTypeEnum messageType;
+	private DeviceMessageTypeEnum msgType;
 	//0 for auto 1 for manual
 	private Integer modeType;
 	private String url;

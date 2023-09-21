@@ -1,10 +1,12 @@
 package org.springblade.service.iotnetty.tcp;
 
+import com.alibaba.fastjson.JSONObject;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
+import org.springblade.iotdevice.dto.MessageDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -61,7 +63,7 @@ public class NettyServerHandler extends ChannelInboundHandlerAdapter {
 			byte[] data = new byte[byteBuf.readableBytes()];
 			byteBuf.readBytes(data);
 			String message = new String(data, StandardCharsets.UTF_8);
-//			MessageDto messageDto= JSONObject.parseObject(message, MessageDto.class);
+			MessageDto messageDto= JSONObject.parseObject(message, MessageDto.class);
 			System.out.println("接收到消息：" + message+"\n");
 
 //			if(messageDto.getDeviceId()==null){

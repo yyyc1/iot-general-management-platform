@@ -14,4 +14,4 @@ rocketmq:
     secret-key: ${rocketmq.producer.secret-key}
   name-server: ${rocketmq.name-server}
 netty:
-  port: 55556
+  port: ${netty.port}

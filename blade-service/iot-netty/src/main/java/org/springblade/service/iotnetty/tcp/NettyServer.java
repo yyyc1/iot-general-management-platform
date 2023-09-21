@@ -59,7 +59,7 @@ public class NettyServer {
 			//该方法进行阻塞,等待服务端链路关闭之后继续执行。
 			//这种模式一般都是使用Netty模块主动向服务端发送请求，然后最后结束才使用
 			channelFuture.channel().closeFuture().sync();
-		} catch (InterruptedException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		} finally {
 			// 释放线程池资源
