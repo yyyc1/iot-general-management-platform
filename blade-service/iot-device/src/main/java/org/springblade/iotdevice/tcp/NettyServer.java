@@ -2,19 +2,21 @@ package org.springblade.iotdevice.tcp;
 
 import com.fasterxml.jackson.core.io.JsonStringEncoder;
 import io.netty.bootstrap.ServerBootstrap;
-import io.netty.channel.ChannelFuture;
-import io.netty.channel.ChannelInitializer;
-import io.netty.channel.ChannelOption;
-import io.netty.channel.EventLoopGroup;
+import io.netty.channel.*;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
+import io.netty.handler.codec.LineBasedFrameDecoder;
 import io.netty.handler.codec.json.JsonObjectDecoder;
 import io.netty.handler.codec.string.LineEncoder;
+import io.netty.handler.codec.string.StringDecoder;
+import io.netty.handler.logging.LogLevel;
+import io.netty.handler.logging.LoggingHandler;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-
+@Slf4j
 @Component
 public class NettyServer {
 	@Value("${netty.port}")
@@ -49,7 +51,8 @@ public class NettyServer {
 					protected void initChannel(SocketChannel ch) throws Exception {
 						//System.out.println("新增客户端连接，IP：" + ch.localAddress().getHostName() + "，Port:" + ch.localAddress().getPort());
 						//ch.pipeline().addLast(new LengthFieldBasedFrameDecoder(1024, 22, 2, 1, 0));
-						ch.pipeline().addLast(new JsonObjectDecoder());
+						ch.pipeline().addLast(new StringDecoder());
+						ch.pipeline().addLast(new NettyJsonObjectDecoder());//todo:重写excepttioncaught
 						ch.pipeline().addLast(new LineEncoder());// 编码（发送数据）
 						ch.pipeline().addLast(nettyServerHandler); // 客户端触发操作
 					}
