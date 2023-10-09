@@ -9,3 +9,16 @@ blade:
     prior-ip-pattern:
       - 192.168.0.*
       - 127.0.0.1
+#rocketmq:
+#  producer:
+#    group: ${rocketmq.producer.group}
+#    access-key: ${rocketmq.producer.access-key}
+#    secret-key: ${rocketmq.producer.secret-key}
+#  name-server: ${rocketmq.name-server}
+rocketmq:
+  port: 55556
+  producer:
+    group: iot-rocketmq
+    access-key: iot-admin-lt
+    secret-key: MKt4Jg329MR0O0n9xWg9FdyIzKkzaEuj
+  name-server: 106.12.166.210:9876

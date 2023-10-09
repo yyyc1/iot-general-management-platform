@@ -1,27 +1,29 @@
-package org.springblade.gateway.tcp;
+package org.springblade.iotdevice.tcp;
 
 import com.fasterxml.jackson.core.io.JsonStringEncoder;
 import io.netty.bootstrap.ServerBootstrap;
-import io.netty.channel.ChannelFuture;
-import io.netty.channel.ChannelInitializer;
-import io.netty.channel.ChannelOption;
-import io.netty.channel.EventLoopGroup;
+import io.netty.channel.*;
 import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.SocketChannel;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
-import io.netty.handler.codec.LengthFieldBasedFrameDecoder;
 import io.netty.handler.codec.LineBasedFrameDecoder;
-import io.netty.handler.codec.bytes.ByteArrayDecoder;
-import io.netty.handler.codec.bytes.ByteArrayEncoder;
 import io.netty.handler.codec.json.JsonObjectDecoder;
 import io.netty.handler.codec.string.LineEncoder;
 import io.netty.handler.codec.string.StringDecoder;
-import io.netty.handler.codec.string.StringEncoder;
-
+import io.netty.handler.logging.LogLevel;
+import io.netty.handler.logging.LoggingHandler;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+@Slf4j
+@Component
 public class NettyServer {
+	@Value("${netty.port}")
 	private int port;
-	public NettyServer(int port) {
-		this.port = port;
+	@Autowired
+	private NettyServerHandler nettyServerHandler;
+	public NettyServer() {
 	}
 	public void start() {
 		// 负责连接请求
@@ -49,9 +51,10 @@ public class NettyServer {
 					protected void initChannel(SocketChannel ch) throws Exception {
 						//System.out.println("新增客户端连接，IP：" + ch.localAddress().getHostName() + "，Port:" + ch.localAddress().getPort());
 						//ch.pipeline().addLast(new LengthFieldBasedFrameDecoder(1024, 22, 2, 1, 0));
-						ch.pipeline().addLast(new JsonObjectDecoder());
+						ch.pipeline().addLast(new StringDecoder());
+						ch.pipeline().addLast(new NettyJsonObjectDecoder());//todo:重写excepttioncaught
 						ch.pipeline().addLast(new LineEncoder());// 编码（发送数据）
-						ch.pipeline().addLast(new NettyServerHandler()); // 客户端触发操作
+						ch.pipeline().addLast(nettyServerHandler); // 客户端触发操作
 					}
 				});
 
@@ -60,7 +63,7 @@ public class NettyServer {
 			//该方法进行阻塞,等待服务端链路关闭之后继续执行。
 			//这种模式一般都是使用Netty模块主动向服务端发送请求，然后最后结束才使用
 			channelFuture.channel().closeFuture().sync();
-		} catch (InterruptedException e) {
+		} catch (Exception e) {
 			e.printStackTrace();
 		} finally {
 			// 释放线程池资源

@@ -7,10 +7,7 @@ import org.springblade.iotdevice.entity.ScanMessage;
 import org.springblade.iotdevice.feign.IDeviceClient;
 import org.springblade.stream.producer.DefaultSendService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @author HDU-AIOT-WuHD
@@ -36,4 +33,6 @@ public class MessageController {
 	public void insertTest() {
 		client.insertScanMessage(ScanMessage.defaultMessage());
 	}
+
+
 }

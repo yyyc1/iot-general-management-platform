@@ -17,7 +17,6 @@ package org.springblade.gateway;
 
 import org.springblade.core.launch.BladeApplication;
 import org.springblade.core.launch.constant.AppConstant;
-import org.springblade.gateway.tcp.NettyServer;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
@@ -32,11 +31,6 @@ public class GateWayApplication {
 
 	public static void main(String[] args) {
 		BladeApplication.run(AppConstant.APPLICATION_GATEWAY_NAME, GateWayApplication.class, args);
-		try {
-			new NettyServer(55556).start(); // 启动
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
 	}
 
 

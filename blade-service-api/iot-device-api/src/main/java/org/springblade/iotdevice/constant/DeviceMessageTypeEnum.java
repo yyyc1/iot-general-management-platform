@@ -4,7 +4,12 @@ import com.baomidou.mybatisplus.annotation.EnumValue;
 
 public enum DeviceMessageTypeEnum {
 
-	SCAN(1);
+	SCAN(1),
+	SHOT(2),
+	TRIGGER(3),
+	MODE(4),
+	PICK(5);
+
 	@EnumValue
 	private int value;
 	DeviceMessageTypeEnum(int i) {
