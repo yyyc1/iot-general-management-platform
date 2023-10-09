@@ -6,7 +6,7 @@ import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class NettybootServerInitConfig implements ApplicationListener<ApplicationReadyEvent> {
+public class NettyBootServerInitConfig implements ApplicationListener<ApplicationReadyEvent> {
 	@Autowired
     NettyServer nettyServer;
 

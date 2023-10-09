@@ -24,7 +24,7 @@
         <module>blade-demo</module>
         <module>iot-stream-mq</module>
         <module>iot-device</module>
-        <module>iot-netty</module>
+
     </modules>
 
     <dependencies>

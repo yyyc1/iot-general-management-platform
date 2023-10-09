@@ -1,22 +1,17 @@
 package org.springblade.iotdevice.controller;
 
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.github.xiaoymin.knife4j.annotations.ApiOperationSupport;
 import io.swagger.annotations.ApiOperation;
 import lombok.AllArgsConstructor;
-import lombok.NonNull;
-import net.bytebuddy.implementation.bind.annotation.Default;
-import org.apache.commons.lang3.NotImplementedException;
 import org.springblade.core.mp.support.Condition;
 import org.springblade.core.tool.api.R;
-import org.springblade.iotdevice.dto.MessageDto;
+import org.springblade.iotdevice.dto.MessageDTO;
 import org.springblade.iotdevice.entity.ScanMessage;
 import org.springblade.iotdevice.service.IScanMessageService;
 import org.springblade.iotdevice.tcp.NettyServerHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Nullable;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import java.util.Date;
@@ -65,8 +60,9 @@ public class DeviceController {
 		message.setDeviceId(deviceID);
 		return R.data(scanMessageService.list(Condition.getQueryWrapper(message).last("limit "+startIndex+","+count)));
 	}
+
  	@PostMapping("/sendNettyMessage")
-	public R<String> sendNettyMessage(@RequestBody MessageDto message){
+	public R<String> sendNettyMessage(@RequestBody MessageDTO message){
 		if(message.getDeviceId()==null) return R.data("No deviceId");
 		nettyServerHandler.send(message);
 		return R.data("OK");
