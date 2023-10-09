@@ -3,13 +3,10 @@ package org.springblade.controller;
 import lombok.extern.slf4j.Slf4j;
 //import org.springblade.entity.ScanMessage;
 //import org.springblade.mapper.ScanMapper;
-import org.springblade.core.tool.api.R;
-import org.springblade.iotdevice.dto.MessageDto;
 import org.springblade.iotdevice.entity.ScanMessage;
 import org.springblade.iotdevice.feign.IDeviceClient;
 import org.springblade.stream.producer.DefaultSendService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.*;
 
 /**

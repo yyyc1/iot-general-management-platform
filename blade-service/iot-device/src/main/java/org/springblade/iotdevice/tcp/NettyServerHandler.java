@@ -1,20 +1,18 @@
 package org.springblade.iotdevice.tcp;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.*;
 import io.netty.util.CharsetUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.rocketmq.spring.core.RocketMQTemplate;
-import org.springblade.iotdevice.dto.MessageDto;
+import org.springblade.iotdevice.dto.MessageDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.PostConstruct;
 import java.nio.charset.StandardCharsets;
-import java.util.Date;
 
 @Slf4j
 @Component
@@ -72,7 +70,7 @@ public class NettyServerHandler extends SimpleChannelInboundHandler {
 			byte[] data = new byte[byteBuf.readableBytes()];
 			byteBuf.readBytes(data);
 			String message = new String(data, StandardCharsets.UTF_8);
-			MessageDto messageDto = JSON.parseObject(message, MessageDto.class);
+			MessageDTO messageDto = JSON.parseObject(message, MessageDTO.class);
 			System.out.println("接收到消息：" + message + "\n");
 
 			if (messageDto.getDeviceId() == null) {
@@ -102,7 +100,7 @@ public class NettyServerHandler extends SimpleChannelInboundHandler {
 		log.error("服务端:发生异常，异常信息：" + cause.getMessage());
 	}
 
-	public void send(MessageDto message) {
+	public void send(MessageDTO message) {
 		Channel channel = nettyChannelMap.get(message.getDeviceId().toString());
 		if (channel == null) {
 			return;

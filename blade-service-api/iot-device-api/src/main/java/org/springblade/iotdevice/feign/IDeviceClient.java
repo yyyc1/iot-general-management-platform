@@ -1,6 +1,5 @@
 package org.springblade.iotdevice.feign;
 
-import com.sun.org.apache.xpath.internal.operations.Bool;
 import org.springblade.common.constant.IOTAppConstant;
 
 import org.springblade.core.tool.api.R;
