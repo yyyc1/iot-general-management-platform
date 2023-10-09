@@ -8,7 +8,8 @@ public enum DeviceMessageTypeEnum {
 	SHOT(2),
 	TRIGGER(3),
 	MODE(4),
-	PICK(5);
+	PICK(5),
+	HELLO(6);
 
 	@EnumValue
 	private int value;

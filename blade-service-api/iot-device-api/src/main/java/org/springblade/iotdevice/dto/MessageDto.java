@@ -20,4 +20,5 @@ public class MessageDto extends BaseMessage {
 	private String url;
 	private Integer number;
 	private double[][] coordinates;
+	private Integer index;
 }
