@@ -28,7 +28,8 @@ public class MessageDTO extends BaseMessage {
 		messageDTO.setUrl("http://10.131.131.131:1312/pic/2022/09/27/21/HangZhou_ZA_1134567891205_20220927213726691_BBBB_Top_00001901_GR_01_CCCCCC.jpg");
 		messageDTO.setNumber(3);
 		messageDTO.setMessageType(DeviceMessageTypeEnum.MODE);
-
+		messageDTO.setDeviceId(10L);
+		messageDTO.setModeType(1);
 		return messageDTO;
 	}
 }

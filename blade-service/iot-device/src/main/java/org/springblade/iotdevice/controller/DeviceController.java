@@ -30,8 +30,7 @@ public class DeviceController {
 //		User detail = userService.getOne(Condition.getQueryWrapper(user));
 //		return R.data(UserWrapper.build().entityVO(detail));
 //	}
-	@Autowired
-	private NettyServerHandler nettyServerHandler;
+
 	@PostMapping("/insertScanMessage")
 	@ApiOperationSupport(order = 1)
 	@ApiOperation(value = "新增", notes = "传入message")
@@ -61,11 +60,7 @@ public class DeviceController {
 		return R.data(scanMessageService.list(Condition.getQueryWrapper(message).last("limit "+startIndex+","+count)));
 	}
 
- 	@PostMapping("/sendNettyMessage")
-	public R<String> sendNettyMessage(@RequestBody MessageDTO message){
-		if(message.getDeviceId()==null) return R.data("No deviceId");
-		nettyServerHandler.send(message);
-		return R.data("OK");
-	}
+
+
 
 }
