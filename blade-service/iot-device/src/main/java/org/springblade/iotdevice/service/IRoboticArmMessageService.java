@@ -1,6 +1,8 @@
 package org.springblade.iotdevice.service;
 
 import org.springblade.iotdevice.dto.MessageDTO;
+import org.springblade.iotdevice.dto.RoboticArmChangeMode;
+import org.springblade.iotdevice.dto.RoboticArmGrabGood;
 
 /**
  * @author HDU-AIOT-WuHD
@@ -9,4 +11,8 @@ import org.springblade.iotdevice.dto.MessageDTO;
 public interface IRoboticArmMessageService {
 
 	MessageDTO getMessageByID(Long id);
+
+	void changeMode(RoboticArmChangeMode changeMode);
+
+	void grabGood(RoboticArmGrabGood grabGood);
 }

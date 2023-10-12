@@ -33,8 +33,9 @@ public abstract class BaseMessage {
 	 */
 	@JSONField(name = "device_id")
 	@TableField(value = "device_id")
-
 	private Long deviceId;
+
+
 	@TableField(value="message_type",typeHandler = DeviceMessageTypeHandler.class)
 	@JSONField(name = "message_type")
 	private DeviceMessageTypeEnum messageType;

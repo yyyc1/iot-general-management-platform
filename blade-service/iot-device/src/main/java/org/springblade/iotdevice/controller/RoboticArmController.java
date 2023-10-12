@@ -1,13 +1,19 @@
 package org.springblade.iotdevice.controller;
 
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
 import org.springblade.core.tool.api.R;
 import org.springblade.iotdevice.dto.MessageDTO;
+import org.springblade.iotdevice.dto.RoboticArmChangeMode;
+import org.springblade.iotdevice.dto.RoboticArmGrabGood;
 import org.springblade.iotdevice.service.IRoboticArmMessageService;
+import org.springblade.iotdevice.service.impl.RoboticArmMessageService;
 import org.springblade.iotdevice.tcp.NettyServerHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.constraints.NotNull;
+import java.util.Map;
 
 /**
  * @author HDU-AIOT-WuHD
@@ -38,11 +44,16 @@ public class RoboticArmController {
 
 
 	@PostMapping("/changeMode")
-	public R changeMode(@NotNull @RequestBody String Info) {
-		System.out.println("----------------------");
-		System.out.println(Info);
+	public R changeMode(@NotNull @RequestBody RoboticArmChangeMode mode) {
+
+		System.out.println(mode.toString());
 		return R.data("OK");
 	}
 
 
+	@PostMapping("/grab-good")
+	public R grabGood(@NotNull @RequestBody RoboticArmGrabGood grabGood) {
+		System.out.println(grabGood.toString());
+		return R.data("ok");
+	}
 }
