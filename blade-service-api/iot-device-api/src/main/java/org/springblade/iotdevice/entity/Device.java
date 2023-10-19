@@ -26,7 +26,7 @@ public class Device {
 	 * 主键id
 	 */
 	@TableId(type = AUTO,value = "id")
-	private Integer id;
+	private Long id;
 	/**
 	 *设备名称
 	 */

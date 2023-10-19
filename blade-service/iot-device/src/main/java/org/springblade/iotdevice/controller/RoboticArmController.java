@@ -2,7 +2,10 @@ package org.springblade.iotdevice.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springblade.core.tool.api.R;
+import org.springblade.iotdevice.constant.DeviceMessageTypeEnum;
+import org.springblade.iotdevice.constant.DeviceTypeEnum;
 import org.springblade.iotdevice.dto.MessageDTO;
 import org.springblade.iotdevice.dto.RoboticArmChangeMode;
 import org.springblade.iotdevice.dto.RoboticArmGrabGood;
@@ -11,6 +14,7 @@ import org.springblade.iotdevice.service.impl.RoboticArmMessageService;
 import org.springblade.iotdevice.tcp.NettyServerHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import springfox.documentation.swagger2.mappers.ModelMapper;
 
 import javax.validation.constraints.NotNull;
 import java.util.Map;
@@ -31,10 +35,13 @@ public class RoboticArmController {
 	private IRoboticArmMessageService roboticArmMessageService;
 
 	@GetMapping("/getMessageById")
-	public R getNettyMessage(@NotNull @RequestParam Long messageId) {
+	public R getMessageById(@NotNull @RequestParam Long messageId) {
 		return R.data(roboticArmMessageService.getMessageByID(messageId));
 	}
-
+	@GetMapping("/getLatestShotMessageByDeviceId")
+	public R getLatestShotMessageByDeviceId(@NotNull @RequestParam Long messageId) {
+		return R.data(roboticArmMessageService.getMessageByID(messageId));
+	}
 	@PostMapping("/sendNettyMessage")
 	public R<String> sendNettyMessage(@RequestBody MessageDTO message){
 		if(message.getDeviceId()==null) return R.data("No deviceId");
@@ -45,15 +52,33 @@ public class RoboticArmController {
 
 	@PostMapping("/changeMode")
 	public R changeMode(@NotNull @RequestBody RoboticArmChangeMode mode) {
-
-		System.out.println(mode.toString());
-		return R.data("OK");
+		MessageDTO messageDTO =new MessageDTO();
+		messageDTO.setDeviceId(mode.getDeviceId());
+		messageDTO.setDeviceType(DeviceTypeEnum.ARM);
+		messageDTO.setMessageType(DeviceMessageTypeEnum.MODE);
+		messageDTO.setModeType(mode.getModeType());
+		if (mode.getModeType()==1){
+			sendNettyMessage(messageDTO);
+			messageDTO.setMsgType(DeviceMessageTypeEnum.TRIGGER);
+			return sendNettyMessage(messageDTO);
+		}
+		return sendNettyMessage(messageDTO);
 	}
 
 
 	@PostMapping("/grab-good")
 	public R grabGood(@NotNull @RequestBody RoboticArmGrabGood grabGood) {
-		System.out.println(grabGood.toString());
-		return R.data("ok");
+		MessageDTO messageDTO =new MessageDTO();
+		messageDTO.setDeviceId(grabGood.getDeviceId());
+		messageDTO.setDeviceType(DeviceTypeEnum.ARM);
+		messageDTO.setMessageType(DeviceMessageTypeEnum.PICK);
+		messageDTO.setIndex(grabGood.getIndex());
+		//System.out.println(grabGood.toString());
+		return sendNettyMessage(messageDTO);
+	}
+	@PostMapping("/test")
+	public R test() {
+		//roboticArmMessageService.getLatestShotMessageByDeviceId(10L);
+		return R.data(roboticArmMessageService.getLatestShotMessageByDeviceId(10L));
 	}
 }
