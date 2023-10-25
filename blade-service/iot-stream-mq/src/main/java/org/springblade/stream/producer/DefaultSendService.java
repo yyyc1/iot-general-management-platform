@@ -23,9 +23,7 @@ public class DefaultSendService {
 
 
 	public void sendMessage(ScanMessage message) {
-
 		String msg = JSON.toJSONString(message);
-
 		rocketMQTemplate.convertAndSend("iot-test",msg);
 		log.info("在 DefaultSendService 中发送消息 [{}]",msg);
 	}

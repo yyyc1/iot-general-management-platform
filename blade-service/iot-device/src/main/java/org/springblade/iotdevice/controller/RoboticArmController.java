@@ -3,18 +3,20 @@ package org.springblade.iotdevice.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.modelmapper.ModelMapper;
 import org.springblade.core.tool.api.R;
 import org.springblade.iotdevice.constant.DeviceMessageTypeEnum;
 import org.springblade.iotdevice.constant.DeviceTypeEnum;
 import org.springblade.iotdevice.dto.MessageDTO;
 import org.springblade.iotdevice.dto.RoboticArmChangeMode;
 import org.springblade.iotdevice.dto.RoboticArmGrabGood;
+import org.springblade.iotdevice.entity.RoboticArmMessage;
 import org.springblade.iotdevice.service.IRoboticArmMessageService;
 import org.springblade.iotdevice.service.impl.RoboticArmMessageService;
 import org.springblade.iotdevice.tcp.NettyServerHandler;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.*;
-import springfox.documentation.swagger2.mappers.ModelMapper;
 
 import javax.validation.constraints.NotNull;
 import java.util.Map;
@@ -26,14 +28,19 @@ import java.util.Map;
 @RestController
 @RequestMapping("/robotic-arm")
 public class RoboticArmController {
-
-
+	@Autowired
+	@Qualifier("deviceModelMapper")
+	ModelMapper deviceModelMapper;
 	@Autowired
 	private NettyServerHandler nettyServerHandler;
 
 	@Autowired
 	private IRoboticArmMessageService roboticArmMessageService;
-
+	@PostMapping("/insertMessage")
+	public R insertMessage(@NotNull @RequestBody MessageDTO message) {
+		RoboticArmMessage roboticArmMessage=deviceModelMapper.map(message,RoboticArmMessage.class);
+		return R.data(new Boolean(roboticArmMessageService.save(roboticArmMessage)));
+	}
 	@GetMapping("/getMessageById")
 	public R getMessageById(@NotNull @RequestParam Long messageId) {
 		return R.data(roboticArmMessageService.getMessageByID(messageId));
@@ -79,6 +86,6 @@ public class RoboticArmController {
 	@PostMapping("/test")
 	public R test() {
 		//roboticArmMessageService.getLatestShotMessageByDeviceId(10L);
-		return R.data(roboticArmMessageService.getLatestShotMessageByDeviceId(10L));
+		return R.data(roboticArmMessageService.getMessageByID(1L));
 	}
 }

@@ -81,8 +81,7 @@ public class NettyServerHandler extends SimpleChannelInboundHandler {
 			if (nettyChannelMap.get(messageDto.getDeviceId().toString()) == null) {
 				nettyChannelMap.add(messageDto.getDeviceId().toString(), ctx.channel());
 			}
-
-			rocketMQTemplate.convertAndSend("iot-test", message);
+			rocketMQTemplate.convertAndSend("iot-test".concat(":").concat(messageDto.getDeviceType().name()),JSON.toJSON(messageDto));
 			//Date date = new Date();
 			//处理完消息后，可以将结果发送回客户端
 			//ctx.writeAndFlush(ctx.alloc().buffer().writeBytes(("测试返回"+date.toString()).getBytes()));
