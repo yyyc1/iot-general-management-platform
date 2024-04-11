@@ -1,0 +1,9 @@
+..\..\..\Data\img\PatInspect\region\1.jpg
+..\..\..\Data\img\PatInspect\region\2.jpg
+..\..\..\Data\img\PatInspect\region\3.jpg
+..\..\..\Data\img\PatInspect\region\4.jpg
+..\..\..\Data\img\PatInspect\region\5.jpg
+..\..\..\Data\img\PatInspect\region\6.jpg
+..\..\..\Data\img\PatInspect\region\7.jpg
+..\..\..\Data\img\PatInspect\region\8.jpg
+..\..\..\Data\img\PatInspect\region\9.jpg
