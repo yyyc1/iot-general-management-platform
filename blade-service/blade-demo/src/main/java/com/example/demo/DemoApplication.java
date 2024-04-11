@@ -18,6 +18,7 @@ package com.example.demo;
 import org.springblade.core.cloud.client.BladeCloudApplication;
 import org.springblade.core.launch.BladeApplication;
 
+
 /**
  * Demo启动器
  *
@@ -25,7 +26,6 @@ import org.springblade.core.launch.BladeApplication;
  */
 @BladeCloudApplication
 public class DemoApplication {
-
 	public static void main(String[] args) {
 		BladeApplication.run("blade-demo", DemoApplication.class, args);
 	}
