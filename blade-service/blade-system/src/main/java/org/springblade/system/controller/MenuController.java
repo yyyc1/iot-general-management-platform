@@ -120,6 +120,7 @@ public class MenuController extends BladeController {
 	@ApiOperationSupport(order = 5)
 	@ApiOperation(value = "新增或修改", notes = "传入menu")
 	public R submit(@Valid @RequestBody Menu menu) {
+		System.out.println(menu);
 		return R.status(menuService.saveOrUpdate(menu));
 	}
 

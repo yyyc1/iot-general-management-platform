@@ -23,6 +23,7 @@
         <module>blade-scope-api</module>
         <module>blade-demo-api</module>
         <module>iot-device-api</module>
+        <module>iot-recognition-api</module>
     </modules>
 
     <dependencies>
