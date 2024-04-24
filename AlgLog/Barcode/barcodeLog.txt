@@ -6,3 +6,19 @@
 [Thu Apr 11 15:20:15 2024, 15120][bcInit]non BarcodeConfig file
 [Thu Apr 11 15:20:15 2024, 15120][bcCalMemSize_svn261947][1474, 847]bufSize = 27
 [Thu Apr 11 15:20:15 2024, 15120][bcInit]non BarcodeConfig file
+[Wed Apr 24 17:15:07 2024, 15832][bcCalMemSize_svn261947][1080, 2460]bufSize = 38
+[Wed Apr 24 17:15:07 2024, 15832][bcInit]non BarcodeConfig file
+[Wed Apr 24 17:15:07 2024, 15832][bcCalMemSize_svn261947][1080, 2460]bufSize = 38
+[Wed Apr 24 17:15:07 2024, 15832][bcInit]non BarcodeConfig file
+[Wed Apr 24 18:06:11 2024, 17360][bcCalMemSize_svn261947][1080, 2460]bufSize = 38
+[Wed Apr 24 18:06:11 2024, 17360][bcInit]non BarcodeConfig file
+[Wed Apr 24 18:06:11 2024, 17360][bcCalMemSize_svn261947][1080, 2460]bufSize = 38
+[Wed Apr 24 18:06:11 2024, 17360][bcInit]non BarcodeConfig file
+[Wed Apr 24 18:20:25 2024, 21648][bcCalMemSize_svn261947][1080, 2460]bufSize = 38
+[Wed Apr 24 18:20:25 2024, 21648][bcInit]non BarcodeConfig file
+[Wed Apr 24 18:20:25 2024, 21648][bcCalMemSize_svn261947][1080, 2460]bufSize = 38
+[Wed Apr 24 18:20:25 2024, 21648][bcInit]non BarcodeConfig file
+[Wed Apr 24 18:23:08 2024, 5548][bcCalMemSize_svn261947][1080, 2460]bufSize = 38
+[Wed Apr 24 18:23:08 2024, 5548][bcInit]non BarcodeConfig file
+[Wed Apr 24 18:23:08 2024, 5548][bcCalMemSize_svn261947][1080, 2460]bufSize = 38
+[Wed Apr 24 18:23:08 2024, 5548][bcInit]non BarcodeConfig file
