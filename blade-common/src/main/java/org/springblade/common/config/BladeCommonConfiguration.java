@@ -17,7 +17,10 @@ package org.springblade.common.config;
 
 
 import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.*;
+
 
 /**
  * 公共封装包配置类
@@ -27,5 +30,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration(proxyBeanMethods = false)
 @AllArgsConstructor
 public class BladeCommonConfiguration {
+
 
 }

@@ -12,3 +12,7 @@ public class IotRecognitionApplication {
 		BladeApplication.run(IOTAppConstant.APPLICATION_RECOGNITION,IotRecognitionApplication.class, args);
 	}
 }
+
+
+
+
