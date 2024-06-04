@@ -15,4 +15,10 @@ public class ValueProperty {
 	@Value("${file_path.data_code_image_after}")
 	private String dataCodeImageAfter;
 
+	@Value("${file_path.ocr_image_before}")
+	private String ocrImageBefore;
+
+	@Value("${file_path.ocr_image_after}")
+	private String ocrImageAfter;
+
 }

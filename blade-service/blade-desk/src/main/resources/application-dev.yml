@@ -15,4 +15,6 @@ spring:
 file_path:
   data_code_image_before: ${file_path.data_code_image_before}
   data_code_image_after: ${file_path.data_code_image_after}
+  ocr_image_before: ${file_path.ocr_image_before}
+  ocr_image_after: ${file_path.ocr_image_after}
 #  system: Windows

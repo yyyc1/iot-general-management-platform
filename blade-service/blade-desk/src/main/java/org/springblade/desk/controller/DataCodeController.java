@@ -44,6 +44,7 @@ import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.UnknownHostException;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.Map;
 
@@ -112,12 +113,29 @@ public class DataCodeController extends BladeController {
 
 	@PostMapping("/remove")
 	@ApiOperationSupport(order = 6)
-	@ApiOperation(value = "逻辑删除", notes = "传入notice")
+	@ApiOperation(value = "逻辑删除", notes = "传入dataCode")
 	public R remove(@ApiParam(value = "主键集合") @RequestParam String ids) {
-		boolean temp = dataCodeService.removeById(ids);
-		return R.status(temp);
-	}
+		String[] idArray = ids.split(",");
+		// 对每个id进行操作
+		for (String id : idArray) {
+			DataCode dataCode = dataCodeService.getById(id);
 
+			String pathBefore = dataCode.getPathBefore();
+			String pathAfter = dataCode.getPathAfter();
+
+		 	//创建 File 对象
+			File fileBefore = new File(valueProperty.getDataCodeImageBefore() +"\\"+ pathBefore.split("\\\\")[1]);
+			File fileAfter = new File(valueProperty.getDataCodeImageAfter() +"\\"+ pathAfter.split("\\\\")[1]);
+
+			boolean tempBefore = fileBefore.exists() && fileBefore.delete();
+			boolean tempAfter = fileAfter.exists() && fileAfter.delete();
+		}
+		boolean temp = dataCodeService.removeByIds(Arrays.asList(idArray));
+
+		// 返回操作结果
+		return R.status(temp);
+
+	}
 
 
 }
